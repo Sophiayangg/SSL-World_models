@@ -1,0 +1,6 @@
+torch>=2.5
+numpy>=1.26
+pillow>=10
+onnx>=1.16
+onnxruntime>=1.22
+scikit-learn>=1.4

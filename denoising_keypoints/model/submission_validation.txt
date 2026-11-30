@@ -1,0 +1,11 @@
+[ ok ] loads with inputs 'frames' and 'actions' of the contract's shapes; running on CPUExecutionProvider
+[ ok ] output (64, 6, 256), finite
+[ ok ] file size 11.4 MiB (maximum 20)
+[ ok ] opset 17 (minimum 17)
+[ ok ] deterministic
+[ ok ] each sample processed independently of its batch
+[ ok ] z[:, 0] does not depend on the actions
+[ ok ] causal: z[:, k] uses only actions[:, :k]
+[info] 1,344 samples/s on CPUExecutionProvider (8 cores): the full evaluation (33,792 samples) would take ~0.4 min on this machine
+
+All checks passed.

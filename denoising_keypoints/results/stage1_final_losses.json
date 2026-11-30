@@ -1,0 +1,38 @@
+{
+ "train": {
+  "total": 0.43945,
+  "rec_now": 0.00041,
+  "rec_pred": 0.00204,
+  "fg_now": 0.02832,
+  "fg_pred": 0.07052,
+  "lat": 0.0772,
+  "nce": 1.74958,
+  "pred_over_persist": 0.10328,
+  "plan": 1.05059,
+  "plan_acc": 0.64844
+ },
+ "validation": {
+  "total": 0.47408,
+  "rec_now": 0.00053,
+  "rec_pred": 0.00524,
+  "fg_now": 0.03191,
+  "fg_pred": 0.10715,
+  "lat": 0.10048,
+  "nce": 1.76963,
+  "pred_over_persist": 0.13348,
+  "plan": 1.33366,
+  "plan_acc": 0.49902
+ },
+ "test": {
+  "total": 0.48544,
+  "rec_now": 0.00052,
+  "rec_pred": 0.00527,
+  "fg_now": 0.03305,
+  "fg_pred": 0.10649,
+  "lat": 0.10395,
+  "nce": 1.80873,
+  "pred_over_persist": 0.13871,
+  "plan": 1.31862,
+  "plan_acc": 0.51367
+ }
+}

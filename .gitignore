@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+corpus/
+official/
+runs/
+logs/
+*.pt
+.DS_Store

@@ -29,6 +29,6 @@ Each folder is self-contained and has its own README covering the method, how to
 | Masked reconstruction | | | |
 | Denoising + keypoints | **0.952** | 0.469 | 0.482 |
 | JEPA | | | |
-| Inverse dynamics | | | |
+| Inverse dynamics | **1.10691** | | |
 
 Each loss is that method's own training objective, so compare them within a method (train vs. val vs. test), not across methods. The leaderboard score is the comparison across methods.

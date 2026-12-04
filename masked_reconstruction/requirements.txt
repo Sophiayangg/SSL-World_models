@@ -1,0 +1,4 @@
+numpy
+torch>=2.6
+onnx
+onnxruntime

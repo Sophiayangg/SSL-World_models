@@ -1,0 +1,37 @@
+{
+  "step": 30000,
+  "model_config": {
+    "embed_dim": 256,
+    "readout_dim": 32
+  },
+  "train_config": {
+    "data": "/tmp/jepa_9319638/train.npz",
+    "splits": "/oscar/scratch/dtwizeyi/ssl_final/action_conditioned_jepa(world_model)/splits.npz",
+    "out_dir": "runs/9319638",
+    "steps": 30000,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "min_lr_ratio": 0.01,
+    "warmup": 1000,
+    "weight_decay": 0.01,
+    "clip_grad": 1.0,
+    "embed_dim": 256,
+    "readout_dim": 32,
+    "pred_weight": 25.0,
+    "nce_weight": 1.0,
+    "ema": false,
+    "ema_momentum": 0.996,
+    "abort_step": 6000,
+    "val_every": 1000,
+    "val_size": 2048,
+    "log_every": 100,
+    "workers": 6,
+    "seed": 0,
+    "device": "cuda",
+    "no_amp": false
+  },
+  "slurm_job": "9319638",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "bf16_autocast": true,
+  "selected_by": "lowest validation InfoNCE (val InfoNCE 0.4872 at step 30000)"
+}

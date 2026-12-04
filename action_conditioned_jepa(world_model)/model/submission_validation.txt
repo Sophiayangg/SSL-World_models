@@ -1,0 +1,29 @@
+wrote runs/9319638/model.onnx
+[ ok ] size 17.44 MiB (cap 20 MiB, 18,285,278 bytes)
+[ ok ] ONNX vs PyTorch max |diff| 1.29e-05 (output scale 9.28)
+
+Official checker (challenge/test_submission.py):
+[ ok ] loads with inputs 'frames' and 'actions' of the contract's shapes; running on CPUExecutionProvider
+[ ok ] output (64, 6, 256), finite
+[ ok ] file size 17.4 MiB (maximum 20)
+[ ok ] opset 17 (minimum 17)
+[ ok ] deterministic
+[ ok ] each sample processed independently of its batch
+[ ok ] z[:, 0] does not depend on the actions
+[ ok ] causal: z[:, k] uses only actions[:, :k]
+[info] 1,052 samples/s on CPUExecutionProvider (64 cores): the full evaluation (33,792 samples) would take ~0.5 min on this machine
+
+Export valid (format and contract). Check quality with diagnostics.py before submitting.
+Diagnostics for runs/9319638/model.onnx on 2048 'test' clips:
+  [PASS] effective_rank          90.8923   (gate >= 4.0: embedding is not (near) rank-1)
+  [PASS] top_eig_share            0.0186   (gate <= 0.5: no single direction dominates the embedding)
+  [PASS] within_clip_share        0.7477   (gate >= 0.05: embedding changes when the agent moves)
+  [PASS] pred_to_copy             0.0437   (gate <= 0.8: rollout beats the copy-z0 (no dynamics) baseline)
+  [PASS] pred_to_shuffled         0.0600   (gate <= 0.8: true actions predict better than another clip's actions)
+  [PASS] temporal_retrieval       0.9354   (gate >= 0.3: pred_k is nearest to the real z_k within its clip (chance 0.167))
+  per-step MSE k=1..5   model [0.03307, 0.0549, 0.07572, 0.09546, 0.1108]
+                        copy-z0 [1.39, 1.832, 1.737, 1.75, 1.758]
+                        shuffled actions [0.6738, 1.187, 1.387, 1.452, 1.471]
+  batch retrieval (top-1 among 64, chance 0.016) 0.920 | mean per-dim std 0.938 | n = 2048
+
+All gates passed.

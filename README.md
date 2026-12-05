@@ -8,7 +8,7 @@ Our team compares four self-supervised learning (SSL) objectives on the [World M
 
 | # | Method | Idea | Folder |
 |---|---|---|---|
-| 1 | Masked reconstruction | hide image patches, rebuild them | `masked_reconstruction/` |
+| 1 | Masked reconstruction | hide image patches, rebuild them | [`masked_reconstruction/`](masked_reconstruction/) |
 | 2 | Denoising reconstruction with keypoints | add noise, rebuild clean frames and an agent dot map | [`denoising_keypoints/`](denoising_keypoints/) |
 | 3 | JEPA | predict embeddings of hidden parts, not pixels | `jepa/` |
 | 4 | Inverse dynamics | predict the action from two frames | [`inverse_dynamics/`](inverse_dynamics/) |

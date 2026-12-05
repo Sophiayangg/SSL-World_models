@@ -1,5 +1,9 @@
 # SSL World Models
 
+**Note:** Inverse dynamics was our best-performing model, with a challenge leaderboard score of **1.10691**. To run it, follow [`inverse_dynamics/`](inverse_dynamics/).
+
+---
+
 **Which training objective learns representations that best predict what happens after an action sequence?**
 
 Our team compares four self-supervised learning (SSL) objectives on the [World Models Challenge](https://github.com/galilai-group/stable-challenge-world-models). Each of us trained a world model with a different objective, using the same data, split, and evaluation. Every model gets three 64×64 RGB frames (t−10, t−5, t) and the next 25 actions. It outputs the current embedding z₀ and five predicted future embeddings ẑ₁ … ẑ₅, one every 5 steps.

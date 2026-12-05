@@ -1,6 +1,6 @@
-# Method 1: Masked reconstruction (action-conditioned world model)
+# Method 1: Masked reconstruction
 
-Leaderboard score — **0.267** (reference model = 1.0).
+Leaderboard score: **0.267** (reference model = 1.0).
 
 A CNN autoencoder learns a 64-dimensional embedding by reconstructing hidden pixels in three frames. We then freeze the encoder and train a residual MLP to predict future embeddings from the actions. Both stages use the recorded episodes without labels.
 
@@ -20,9 +20,9 @@ A CNN autoencoder learns a 64-dimensional embedding by reconstructing hidden pix
 
 ### Data
 
-- **Input window** — Three 64×64 RGB frames at t−10, t−5, and t.
-- **Actions** — The next 25 two-dimensional actions, grouped into five blocks of shape `[5, 10]`.
-- **Forecast targets** — Five three-frame windows ending at +5, +10, +15, +20, and +25 steps. All windows stay within a single episode.
+- **Input window**: Three 64×64 RGB frames at t−10, t−5, and t.
+- **Actions**: The next 25 two-dimensional actions, grouped into five blocks of shape `[5, 10]`.
+- **Forecast targets**: Five three-frame windows ending at +5, +10, +15, +20, and +25 steps. All windows stay within a single episode.
 
 ### Model
 
@@ -36,8 +36,8 @@ The ONNX takes clean frames `[64, 3, 3, 64, 64]` and actions `[64, 5, 10]`. Its 
 
 ### Training objectives
 
-1. **Masked reconstruction** — Hide 25% of each frame using random 2×2 patches. Compute squared RGB error on the hidden pixels. Pixels that change by more than 0.08 in any RGB channel between adjacent frames receive weight 10 and other pixels receive weight 1. Divide the weighted error sum by the sum of the weights.
-2. **Latent forecasting** — Freeze the encoder. Use embeddings of the actual future windows as targets and train the predictor with MSE averaged over the five forecast horizons.
+1. **Masked reconstruction**: Hide 25% of each frame using random 2×2 patches. Compute squared RGB error on the hidden pixels. Pixels that change by more than 0.08 in any RGB channel between adjacent frames receive weight 10 and other pixels receive weight 1. Divide the weighted error sum by the sum of the weights.
+2. **Latent forecasting**: Freeze the encoder. Use embeddings of the actual future windows as targets and train the predictor with MSE averaged over the five forecast horizons.
 
 ## Results
 
@@ -45,7 +45,7 @@ The ONNX takes clean frames `[64, 3, 3, 64, 64]` and actions `[64, 5, 10]`. Its 
 
 | **Metric** | **Validation** | **Test** |
 | --- | ---: | ---: |
-| Masked reconstruction MSE | 0.000975 | — |
+| Masked reconstruction MSE | 0.000975 |: |
 | Dynamics latent MSE | 0.091642 | 0.092753 |
 
 The test result comes from the exported ONNX on 13,810 held-out rollout windows. Test latent MSE was about 1.2% higher than validation latent MSE.
@@ -54,7 +54,7 @@ The test result comes from the exported ONNX on 13,810 held-out rollout windows.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Test latent MSE | 0.05961 | 0.08687 | 0.10023 | 0.10674 | 0.11031 |
 
-### Effect of Patch Size and Loss Weighting on Forecasting
+### Masking and loss ablations
 
 The validation table shows the percentage reduction in latent MSE versus repeating the starting embedding. Each run uses its own encoder and persistence baseline.
 
@@ -103,4 +103,5 @@ python evaluate_latent.py train.zip mask25_patch2_model.onnx \
 ```
 
 The script prints the MSE for each horizon and the mean `test latent MSE`. Adjust the corpus and model paths if the files are stored elsewhere.
+
 

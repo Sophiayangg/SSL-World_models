@@ -26,7 +26,7 @@ Each folder is self-contained and has its own README covering the method, how to
 
 | Method | Leaderboard | Val loss | Test loss |
 |---|---|---|---|
-| Masked reconstruction |	**0.267** |0.092| |
+| Masked reconstruction |	**0.267** |0.092| 0.093|
 | Denoising + keypoints | **0.952** | 0.469 | 0.482 |
 | JEPA | **1.038** | 8.958 | 9.064 |
 | Inverse dynamics | **1.10691** | | |

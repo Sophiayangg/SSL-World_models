@@ -43,7 +43,4 @@ Each loss is that method's own training objective, so compare them within a meth
 
 ## Team
 
-- Charu
-- Sophia 
-- Delyce
-- Selina
+Charu · Sophia · Delyce · Selina

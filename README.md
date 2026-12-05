@@ -40,3 +40,10 @@ Each folder is self-contained and has its own README covering the method, how to
 | Inverse dynamics | **1.10691** | | |
 
 Each loss is that method's own training objective, so compare them within a method (train vs. val vs. test), not across methods. The leaderboard score is the comparison across methods.
+
+## Team
+
+- Charu
+- Sophia 
+- Delyce
+- Selina

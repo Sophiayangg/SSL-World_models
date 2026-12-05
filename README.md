@@ -3,7 +3,9 @@
 > [!NOTE]
 > ### Inverse dynamics is our best-performing model
 >
-> It earned our highest challenge leaderboard score of **1.10691**. To run it, follow the instructions in [`inverse_dynamics/`](inverse_dynamics/).
+> It earned our highest challenge leaderboard score of **1.10691**.
+> 
+> Use the [inverse dynamics trained ONNX model](inverse_dynamics/inv_vit30k.onnx) that can also be found in [`inverse_dynamics/`](inverse_dynamics/).
 ---
 
 **Which training objective learns representations that best predict what happens after an action sequence?**

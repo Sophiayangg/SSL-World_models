@@ -38,6 +38,20 @@ With the **50/50 loss** (`--balanced-motion-loss`), we compute masked reconstruc
 
 The 2×2 run scored slightly higher than 8×8 on the challenge leaderboard, although both scores remained low.
 
+## Held-out test evaluation
+
+From this folder, run the saved ONNX model on the held-out test episodes using the original 80/10/10 split. No retraining is needed.
+
+```bash
+python evaluate_latent.py train.zip mask25_patch2_model.onnx \
+  --split episode_split_80_10_10.json \
+  --eval-split test
+```
+
+If `train.zip` is stored elsewhere, replace it with its path.
+
+The final 2×2 masking model achieved a **test latent MSE of 0.09275** across **13,810 rollout windows**, compared with **0.09164** on validation. The test loss averages the squared error between predicted and observed embeddings at +5, +10, +15, +20, and +25 steps.
+
 ## Optional linear probe
 
 `evaluate_readout.py` fits a ridge regression from frozen embeddings to the dot’s `(x, y)` position estimated from the frames. The probe was exploratory. The final comparison above used validation latent MSE relative to persistence and the official leaderboard score.

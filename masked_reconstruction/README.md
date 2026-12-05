@@ -1,5 +1,7 @@
 # Method 1: Masked reconstruction
 
+Leaderboard score: 0.267 (reference model = 1.0).
+
 Pretrain a CNN autoencoder to reconstruct hidden RGB pixels from three frames sampled five steps apart. Each frame includes a binary mask channel. The final model uses random 2×2 patches, masks 25% of each frame, and gives 10× weight to pixels that change by more than 0.08 in any RGB channel between adjacent frames in the window.
 
 Freeze the 64-dimensional encoder and train an action-conditioned residual MLP with latent MSE. Each rollout step takes five 2-D actions and predicts the change in the embedding. Five rollout steps predict the embeddings at +5, +10, +15, +20, and +25. The ONNX export uses clean input frames.

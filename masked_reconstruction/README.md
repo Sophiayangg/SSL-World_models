@@ -45,7 +45,7 @@ The ONNX takes clean frames `[64, 3, 3, 64, 64]` and actions `[64, 5, 10]`. Its 
 
 | **Metric** | **Validation** | **Test** |
 | --- | ---: | ---: |
-| Masked reconstruction MSE | 0.000975 |: |
+| Masked reconstruction MSE | 0.000975 | - |
 | Dynamics latent MSE | 0.091642 | 0.092753 |
 
 The test result comes from the exported ONNX on 13,810 held-out rollout windows. Test latent MSE was about 1.2% higher than validation latent MSE.
@@ -54,7 +54,7 @@ The test result comes from the exported ONNX on 13,810 held-out rollout windows.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Test latent MSE | 0.05961 | 0.08687 | 0.10023 | 0.10674 | 0.11031 |
 
-### Masking and loss ablations
+### Effect of Patch Size and Loss Weighting on Forecasting
 
 The validation table shows the percentage reduction in latent MSE versus repeating the starting embedding. Each run uses its own encoder and persistence baseline.
 

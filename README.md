@@ -1,7 +1,9 @@
 # SSL World Models
 
-**Note:** Inverse dynamics was our best-performing model, with a challenge leaderboard score of **1.10691**. To run it, follow [`inverse_dynamics/`](inverse_dynamics/).
-
+> [!NOTE]
+> ### Inverse dynamics is our best-performing model
+>
+> It earned our highest challenge leaderboard score of **1.10691**. To run it, follow the instructions in [`inverse_dynamics/`](inverse_dynamics/).
 ---
 
 **Which training objective learns representations that best predict what happens after an action sequence?**

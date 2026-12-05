@@ -1,4 +1,4 @@
-# Masked reconstruction
+# Method 1: Masked reconstruction
 
 Pretrain a CNN autoencoder to reconstruct hidden RGB pixels from three frames sampled five steps apart. Each frame includes a binary mask channel. The final model uses random 2×2 patches, masks 25% of each frame, and gives 10× weight to pixels that change by more than 0.08 in any RGB channel between adjacent frames in the window.
 

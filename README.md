@@ -8,7 +8,7 @@ Our team compares four self-supervised learning (SSL) objectives on the [World M
 
 | # | Method | Idea | Folder |
 |---|---|---|---|
-| 1 | Masked reconstruction | hide image patches, rebuild them | `masked_reconstruction/` |
+| 1 | Masked reconstruction | hide image patches, rebuild them | [`masked_reconstruction/`](masked_reconstruction/) |
 | 2 | Denoising reconstruction with keypoints | add noise, rebuild clean frames and an agent dot map | [`denoising_keypoints/`](denoising_keypoints/) |
 | 3 | JEPA | predict embeddings of hidden parts, not pixels | [`jepa/`](action_conditioned_jepa(world_model)/) 
 | 4 | Inverse dynamics | predict the action from two frames | [`inverse_dynamics/`](inverse_dynamics/) |
@@ -26,7 +26,7 @@ Each folder is self-contained and has its own README covering the method, how to
 
 | Method | Leaderboard | Val loss | Test loss |
 |---|---|---|---|
-| Masked reconstruction | | | |
+| Masked reconstruction |	**0.267** |0.092| |
 | Denoising + keypoints | **0.952** | 0.469 | 0.482 |
 | JEPA | **1.038** | 8.958 | 9.064 |
 | Inverse dynamics | **1.10691** | | |
